@@ -6,6 +6,7 @@ import { useWalletModal } from "@/components/wallet/WalletButton";
 import type { Trading } from "@/components/trade/useTrading";
 import type { MarketSpec } from "@/lib/venue/scale";
 import { liquidationPrice, type PositionIn } from "@/lib/venue/liq";
+import { MarketLogo } from "@/components/trade/MarketLogo";
 
 /* Account box (connect / no account / enable trading / ready), positions, open orders and the activity log. */
 
@@ -170,7 +171,8 @@ export function PositionsTable({ t, markets, onPick }: { t: Trading; markets: Ma
               return (
                 <tr key={p.marketId} data-testid={`pos-${p.symbol}`}>
                   <td>
-                    <button type="button" className="linkish" onClick={() => onPick(p.marketId)}>
+                    <button type="button" className="linkish" onClick={() => onPick(p.marketId)} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                      <MarketLogo symbol={p.symbol} size={18} />
                       {p.symbol}
                     </button>{" "}
                     <span className={p.sign > 0 ? "good" : "bad"}>{p.sign > 0 ? "long" : "short"}</span>
@@ -244,7 +246,19 @@ export function OrdersTable({ t, markets, marketIds }: { t: Trading; markets: Ma
         <tbody>
           {t.orders.map((o) => (
             <tr key={o.orderIndex} data-testid={`order-${o.orderIndex}`}>
-              <td>{markets.find((m) => m.marketId === o.marketId)?.symbol ?? o.marketId}</td>
+              <td>
+                {(() => {
+                  const sym = markets.find((m) => m.marketId === o.marketId)?.symbol;
+                  return sym ? (
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+                      <MarketLogo symbol={sym} size={18} />
+                      {sym}
+                    </span>
+                  ) : (
+                    o.marketId
+                  );
+                })()}
+              </td>
               <td className={o.isAsk ? "bad" : "good"}>{o.isAsk ? "sell" : "buy"}</td>
               <td className="r">{priceText(o.price)}</td>
               <td className="r">{o.initialBaseAmount}</td>

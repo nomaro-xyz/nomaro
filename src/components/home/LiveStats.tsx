@@ -4,6 +4,7 @@ import { useChain } from "@/components/site/useChain";
 import { CONTRACTS, sealLive } from "@/config/contracts";
 import { useMarkets } from "@/components/trade/useTrading";
 import { priceText } from "@/components/trade/TradePanels";
+import { MarketLogo } from "@/components/trade/MarketLogo";
 
 /* The landing's stats row, with live facts only: read from the venue and the chain at page load, nothing invented. */
 export function LiveStats() {
@@ -13,7 +14,10 @@ export function LiveStats() {
   return (
     <div className="grid4" data-testid="live-stats">
       <div className="stat">
-        <span className="v">{eth ? `$${priceText(eth.markPrice)}` : "—"}</span>
+        <span className="v" style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
+          <MarketLogo symbol="ETH" size={28} />
+          {eth ? `$${priceText(eth.markPrice)}` : "—"}
+        </span>
         <span className="small">ETH-PERP mark on Lighter (Robinhood Chain){error ? " · venue unreachable" : ""}</span>
       </div>
       <div className="stat">

@@ -1859,6 +1859,13 @@ html.motion .in .rowrise > *:nth-child(n + 7) {
     font-weight: 600;
     color: #fff;
     flex-shrink: 0;
+    object-fit: cover;
+    background: #1e1f24;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+  .coin-generic {
+    color: #8b8f98;
+    background: #1b1c21;
   }
   .tpanel {
     background: #101014;

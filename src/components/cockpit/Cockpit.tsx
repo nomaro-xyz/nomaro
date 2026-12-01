@@ -14,6 +14,7 @@ import { ContractCheck, MoveTable, RequestLog, SavedSketches, ShrinkCompare, Pre
 import { SealPanel } from "@/components/seals/SealPanel";
 import { GaugeIcon, LockIcon, SealIcon, WaveIcon } from "@/components/site/Icons";
 import { useMarkets, useTrading } from "@/components/trade/useTrading";
+import { MarketLogo } from "@/components/trade/MarketLogo";
 import { AccountBox, ActivityLog, OrdersTable, PositionsTable, positionsIn, priceText, usdText } from "@/components/trade/TradePanels";
 
 /*
@@ -27,8 +28,6 @@ const RANGES = [500, 1000, 2500, 5000];
 const BOTTOM = ["Positions", "Open orders", "Activity", "Move table", "Shrink", "Check against contract", "Seal", "Saved", "Requests"] as const;
 type Bottom = (typeof BOTTOM)[number];
 
-const hue = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
-const coinBg = (s: string) => `hsl(${hue(s)} 45% 32%)`;
 
 type Ticket = { side: Side; kind: "market" | "limit"; size: string; limitPrice: string; leverage: number; reduceOnly: boolean; postOnly: boolean; slippageBps: number };
 const EXAMPLE_TICKET: Ticket = { side: "buy", kind: "limit", size: "0.5", limitPrice: "2000", leverage: 10, reduceOnly: false, postOnly: false, slippageBps: DEFAULT_SLIPPAGE_BPS };
@@ -38,9 +37,7 @@ function Tape({ markets }: { markets: MarketSpec[] }) {
   const row = (k: string) =>
     items.map((m) => (
       <span key={`${k}${m.marketId}`} className="tape-item">
-        <span className="coin" style={{ background: coinBg(m.symbol) }}>
-          {m.symbol.slice(0, 1)}
-        </span>
+        <MarketLogo symbol={m.symbol} />
         <span>{m.symbol}</span>
         <span className="num">{priceText(m.markPrice)}</span>
         <span className={m.dailyChange < 0 ? "bad" : "good"}>
@@ -179,9 +176,7 @@ export function Cockpit() {
         <div style={{ padding: 8, display: "grid", gap: 8 }}>
           <div className="tpanel" style={{ display: "flex", alignItems: "center", gap: 22, padding: "12px 16px", flexWrap: "wrap" }} data-testid="market-strip">
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <span className="coin" style={{ width: 32, height: 32, fontSize: 13, background: coinBg(market?.symbol ?? "?") }}>
-                {(market?.symbol ?? "?").slice(0, 1)}
-              </span>
+              <MarketLogo symbol={market?.symbol ?? ""} size={32} />
               <div>
                 <div style={{ fontWeight: 600 }} data-testid="strip-symbol">
                   {market ? `${market.symbol}-PERP` : "Loading markets…"}
@@ -218,9 +213,7 @@ export function Cockpit() {
                 {shown.map((m) => (
                   <li key={m.marketId}>
                     <button type="button" className={`frow ${m.marketId === market?.marketId ? "on" : ""}`} onClick={() => pick(m)} data-testid={`market-${m.symbol}`}>
-                      <span className="coin" style={{ background: coinBg(m.symbol) }}>
-                        {m.symbol.slice(0, 1)}
-                      </span>
+                      <MarketLogo symbol={m.symbol} />
                       <span style={{ minWidth: 0, flex: 1, textAlign: "left" }}>
                         <span style={{ display: "block" }}>{m.symbol}</span>
                         <span className="tiny" style={{ display: "block" }}>
