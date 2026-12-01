@@ -19,8 +19,8 @@ const SLUG = "nomaro";
 /** Shown upper case everywhere. The only place the ticker is written. */
 const TICKER = "NOMARO";
 const DOMAIN = "nomaro.xyz";
-/** X account of the project. The order gave only https://x.com/ (no handle yet), so every X link stays hidden. */
-const X_HANDLE: string = "";
+/** X account of the project (empty hides every X link). */
+const X_HANDLE: string = "nomaroxyz";
 /** Public source repository (footer link, JSON-LD sameAs, llms.txt, /api/proof). */
 const GITHUB = "https://github.com/nomaro-xyz/nomaro";
 

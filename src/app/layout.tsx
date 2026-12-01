@@ -28,6 +28,8 @@ export const metadata: Metadata = {
   description: HOME_DESCRIPTION,
   applicationName: BRAND.name,
   robots: { index: true, follow: true },
+  // Pages without their own metadata (the home page) still name the X account on share cards.
+  ...(BRAND.hasX ? { twitter: { card: "summary_large_image", site: BRAND.xHandle, creator: BRAND.xHandle } } : {}),
 };
 
 export const viewport: Viewport = { themeColor: "#090b0f", colorScheme: "dark" };

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BRAND } from "@/config/brand";
+import { sealLive } from "@/config/contracts";
 import { outcomeAt, priceAfterMove, type Sketch } from "@/lib/margin/math";
 import { pct, usd, usdSigned } from "@/lib/margin/units";
 import { FAQ } from "@/lib/faq";
@@ -157,7 +158,7 @@ export default function Home() {
                 ["Simulator", "Long or short, entry, size, margin, fees, funding, maintenance rate; price slider; move table; shrink compare.", true],
                 ["Live reference prices", "Chainlink ETH / USD and five stock-token feeds on Robinhood Chain, with round time and stale labels.", true],
                 ["Contract cross-check", "Your browser asks the contract's own margin math and compares every field.", true],
-                ["Seal and reveal", "Commit-reveal on NomaroSketchSeal. The contract is written and tested; it goes live when the owner deploys it.", true],
+                ["Seal and reveal", sealLive() ? "Commit-reveal on NomaroSketchSeal, live on Robinhood Chain and checked byte for byte against this build." : "Commit-reveal on NomaroSketchSeal. The contract is written and tested; sealing with a wallet opens once it is deployed.", true],
                 ["Real perpetual trading", "Concept. No venue is assumed and nothing here places orders.", false],
                 ["Token features", "Concept until built. The simulator never needs the token.", false],
               ].map(([t, d, ok]) => (

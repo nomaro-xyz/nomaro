@@ -6,12 +6,12 @@ A private perp simulator in the works. See how price moves affect your margin be
 
 ## Read this before anything else
 
-This repository (https://github.com/nomaro-xyz/nomaro) is the working code behind https://nomaro.xyz.
+This repository (https://github.com/nomaro-xyz/nomaro) is the working code behind https://nomaro.xyz (X: https://x.com/nomaroxyz).
 
 - **What runs today.** The simulator at `/cockpit`: side, entry, size, margin, fee per side, funding and a maintenance rate (fees and funding default to 0 and are your own inputs), a price slider, a profit-and-loss curve, a move table, a side-by-side "shrink the position" comparison, saved sketches in local storage, and a log of every request the page makes.
 - **What stays private.** All math runs in the page. No route of the site accepts sketch inputs, the sketch never goes into the URL, and the end-to-end test asserts that no request carries the sketch's numbers. The one exception is the optional contract check, which sends the sketch from your browser straight to a public Robinhood Chain RPC when you press it.
 - **What reads live data.** Reference prices are Chainlink rounds on Robinhood Chain (ETH / USD and five stock-token feeds) with the round time; an old round is labelled stale and treated as a sample.
-- **The contract.** `NomaroSketchSeal` (with the internal library `NomaroMarginMath`) seals a hash of a sketch before a check time and settles a reveal at the first Chainlink round after it. It is written and tested but **not deployed yet**; until it is, the site runs this build's compiled code through `eth_call` state overrides for the contract check and the dry runs.
+- **The contract.** `NomaroSketchSeal` (with the internal library `NomaroMarginMath`) seals a hash of a sketch before a check time and settles a reveal at the first Chainlink round after it. It is deployed on Robinhood Chain at `0xa58b522394acb13796a5f486b6fbd0c95c76d560` (block 127,322,885), and its runtime and creation code match this repository's build byte for byte.
 - **What nothing here claims.** There is no perpetual trading (no venue is assumed; real trading is planned, not built). Simulated results are not future results, the liquidation price is an estimate, and nothing here is advice. $NOMARO has no promised value.
 
 ## Layout
@@ -71,15 +71,17 @@ Open http://localhost:7100. Everything works with no configuration: the simulato
 
 | Contract | Address | Explorer |
 |---|---|---|
-| NomaroSketchSeal | not deployed yet | — |
+| NomaroSketchSeal | `0xa58b522394acb13796a5f486b6fbd0c95c76d560` | https://robinhoodchain.blockscout.com/address/0xa58b522394acb13796a5f486b6fbd0c95c76d560 |
 
 `NomaroSketchSeal` records seals (sealer, Chainlink feed, check time, commitment) and reveals (the sketch and the settlement the contract computed at the first round of that feed updated at or after the check time). A seal can be revealed from the check time until 30 days after it; an unrevealed seal past that window is shown as lapsed next to its sealer. `previewAt` and `previewMany` expose the margin math as pure views. It has no owner, no admin, no fee, no upgrade path, no constructor arguments, and it holds no funds.
 
 ## Verify a deployment
 
 ```
-npm run verify-deployment -- --seal <address> --seal-tx <creation tx>
+npm run verify-deployment -- --seal 0xa58b522394acb13796a5f486b6fbd0c95c76d560 --seal-tx 0xfa2f423d82c9805c5f6e097f112231a598cda45afeb230cf66de97a957dfbba2
 ```
+
+Creation transaction `0xfa2f423d82c9805c5f6e097f112231a598cda45afeb230cf66de97a957dfbba2` in block 127,322,885. Last run 1 Dec 2026 against the official RPC: chain id 4663, runtime byte for byte, `sealCount() = 0`, `previewAt` example = -$30, creation input exactly this build, MATCH.
 
 The script compares the bytecode on Robinhood Chain and the creation input with the build in this repository, calls `sealCount()` and the 3 % example through `previewAt()`, and prints MATCH or the first difference.
 
@@ -119,7 +121,7 @@ $NOMARO is the community token of Nomaro on Robinhood Chain. Contract address: a
 | `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Shared rate-limit counters across instances | `https://…`, token string |
 | `STORE_KEY_PREFIX` | Key prefix in that store | short string, default `nomaro:` |
 
-3. Contract: deploy `NomaroSketchSeal` (no constructor arguments) from `/deploy` on localhost or with `forge create`, put the address, block and transaction into `src/config/contracts.ts`, then run `npm run verify-deployment`.
+3. Contract: deploy `NomaroSketchSeal` (no constructor arguments) with `forge create`, put the address, block and transaction into `src/config/contracts.ts`, then run `npm run verify-deployment`.
 4. After the deploy: `/` returns 200, `/api/feeds` lists six rounds, `/api/proof` shows chain id 4663.
 
 ## Contributing

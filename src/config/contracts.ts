@@ -5,16 +5,16 @@ import type { Feed } from "@/config/feeds";
  * Nomaro's own contract on Robinhood Chain (chain 4663).
  *   seal  NomaroSketchSeal (+ internal library NomaroMarginMath, inlined): commit-reveal seals of position sketches settled
  *         against the first Chainlink round after a check time, and the margin math as pure views. No funds, no admin.
- * NOT DEPLOYED YET: the owner deploys it from the local /deploy page, then pastes the address, block and tx here.
- * Everything in the cockpit works without it. Before deployment the "math matches the contract" check and the seal dry runs
- * run the compiled runtime code through an eth_call state override at a throwaway address (nothing is written anywhere).
+ * Deployed on Robinhood Chain mainnet on 1 Dec 2026 (block 127,322,885); its runtime and creation code match this build byte
+ * for byte (npm run verify-deployment). If DEPLOYED.seal is ever empty (a fork or a test build), the "math matches the
+ * contract" check and the seal dry runs fall back to an eth_call state override at a throwaway address (nothing is written).
  */
 const DEPLOYED = {
-  seal: "",
+  seal: "0xa58b522394acb13796a5f486b6fbd0c95c76d560",
   /** Block of the deployment transaction (log scans start here). */
-  block: 0,
+  block: 127322885,
   /** Creation transaction. */
-  tx: "",
+  tx: "0xfa2f423d82c9805c5f6e097f112231a598cda45afeb230cf66de97a957dfbba2",
 };
 
 type Override = typeof DEPLOYED & { feeds?: Feed[] };
