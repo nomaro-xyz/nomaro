@@ -21,7 +21,7 @@ export function SiteHeader() {
     <>
       {app ? null : (
         <Link href="/privacy" className="nm-bar" data-testid="topbar">
-          <span>The simulator runs in your browser. Your position sketch is never sent to this site.</span>
+          <span>Orders go from your browser to the venue. Keys never reach this site.</span>
           <span className="pill">See what leaves the page</span>
         </Link>
       )}
@@ -44,7 +44,7 @@ export function SiteHeader() {
               <NavWallet />
               {app ? null : (
                 <Link href="/cockpit" className="btn dark small hide-sm" data-testid="launch">
-                  Open simulator
+                  Open cockpit
                 </Link>
               )}
               <button type="button" className="iconbtn nm-burger" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen((v) => !v)} data-testid="burger">

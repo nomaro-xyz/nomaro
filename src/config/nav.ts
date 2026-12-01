@@ -1,7 +1,7 @@
 import { BRAND } from "@/config/brand";
 
 export const NAV = [
-  { href: "/cockpit", label: "Simulator" },
+  { href: "/cockpit", label: "Trade" },
   { href: "/seals", label: "Seals" },
   { href: "/method", label: "Method" },
   { href: "/privacy", label: "Privacy" },

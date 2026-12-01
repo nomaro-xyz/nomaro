@@ -1978,6 +1978,20 @@ html.motion .in .rowrise > *:nth-child(n + 7) {
     opacity: 0.45;
     cursor: not-allowed;
   }
+  .flist > ul {
+    max-height: 640px;
+    overflow-y: auto;
+  }
+  .bigbtn.short {
+    background: var(--coral);
+    color: #fff;
+  }
+  .linkish {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
   .ladder li {
     position: relative;
     display: grid;

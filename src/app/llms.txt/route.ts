@@ -1,6 +1,7 @@
 import { BRAND, CHAIN, hasGithub } from "@/config/brand";
 import { CONTRACTS, sealLive } from "@/config/contracts";
 import { FEEDS } from "@/config/feeds";
+import { VENUE } from "@/config/venue";
 
 export const dynamic = "force-static";
 
@@ -13,9 +14,11 @@ export function GET() {
     BRAND.description,
     "",
     "## What runs",
-    "- /cockpit: margin simulator in the browser (long/short, entry, size, margin, fees, funding, maintenance rate, price slider, move table, shrink compare, contract cross-check, request log).",
-    "- /seals: commit-reveal seals of sketches on NomaroSketchSeal, settled at the first Chainlink round after a check time.",
-    "- Not built (Concept): real perpetual trading, token features.",
+    `- /cockpit: trading interface for ${VENUE.longName} (${VENUE.api}): live perp markets, mark, index and funding; market and limit orders, leverage, reduce-only, cancel, close; positions, collateral and open orders read from the venue; pre-trade margin preview (PnL, share of margin, liquidation by the venue's rule), contract cross-check, request log.`,
+    "- Orders are signed in the browser with an API key registered by the user's wallet (stored in the browser's IndexedDB) and posted straight to the venue. Nomaro holds no funds, deploys no perp contract and its server never sees keys, signatures or orders.",
+    `- Funding the account: deposits and withdrawals happen on the venue's own app (${VENUE.app}).`,
+    "- /seals: optional commit-reveal seals of trade plans on NomaroSketchSeal, settled at the first Chainlink round after a check time.",
+    "- Not built (Concept): token features.",
     "",
     "## Proof",
     `- ${BRAND.url}/api/proof`,

@@ -31,7 +31,7 @@ export function SiteFooter() {
           </div>
           <div className="small" style={{ display: "grid", gap: 8, alignContent: "start" }}>
             <span className="tiny">Product</span>
-            <Link href="/cockpit">Simulator</Link>
+            <Link href="/cockpit">Trade</Link>
             <Link href="/seals">Seals</Link>
             <Link href="/token">{BRAND.symbol}</Link>
           </div>
@@ -57,7 +57,7 @@ export function SiteFooter() {
           </div>
         </div>
         <p className="tiny" style={{ marginTop: 32 }}>
-          Simulation only. Results at a hypothetical price are not future results, and real venues use their own mark price, fees, funding and liquidation rules. Not financial advice. {BRAND.symbol} is a community token; it is not needed to use the simulator.
+          Nomaro is an interface. Orders execute on Lighter on Robinhood Chain, which holds the funds and applies its own mark price, fees, funding and liquidation rules. Perpetual futures are leveraged and can lose your whole margin; previews at a what-if price are not future results. Not financial advice. {BRAND.symbol} is a community token; it is not needed to trade.
         </p>
       </div>
       <div className="footer-glow" aria-hidden="true" />

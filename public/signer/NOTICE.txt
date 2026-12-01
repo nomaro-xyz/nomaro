@@ -1,0 +1,14 @@
+Venue transaction signer, shipped unchanged.
+
+lighter-signer-v1.0.13.wasm
+  Source: https://github.com/elliottech/lighter-go, tag v1.0.13, release asset "lighter-signer-web.wasm"
+  (identical to web-wasm/main.wasm in that tag; sourceCommit 3e7bb39b70f990a2523137054ceb46e1751c384e, go1.26.8).
+  sha256 6caf0765a6f993bff0bd25ff4553ba8ea5657d0a6b85c767aae44ac5dcf17de9
+  License: Apache License 2.0 (LICENSE-lighter-go.txt).
+
+wasm_exec-go1.26.js
+  Go's JavaScript glue for WebAssembly (lib/wasm/wasm_exec.js), byte-identical to the runtime recorded in the signer's
+  manifest (runtimeSha256 0c949f4996f9a89698e4b5c586de32249c3b69b7baadb64d220073cc04acba14).
+  License: BSD-3-Clause, The Go Authors (LICENSE-go.txt).
+
+The browser checks the sha256 of both files before running them (src/lib/venue/signer.ts).

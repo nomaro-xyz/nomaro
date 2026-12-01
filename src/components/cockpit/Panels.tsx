@@ -12,10 +12,11 @@ import { TrashIcon } from "@/components/site/Icons";
 
 /* Bottom-table panels of the cockpit: move table, shrink compare, contract check, saved sketches, request log. */
 
-export function SimNote() {
+export function PreviewNote() {
   return (
-    <p className="tiny" data-testid="sim-note">
-      Simulation: results at a hypothetical price, not a forecast. Real venues add their own mark price, fees, funding, slippage and liquidation engine.
+    <p className="tiny" data-testid="preview-note">
+      Preview: results at a what-if price, not a forecast. The venue applies its own mark price, funding, slippage and liquidation engine; its numbers in the
+      Positions tab are the ones that count.
     </p>
   );
 }
@@ -99,7 +100,7 @@ export function ShrinkCompare({ sketch, price, shrinkPct, setShrinkPct }: { sket
         {col("As sketched", sketch, a, "shrink-a")}
         {col(`Shrunk to ${shrinkPct} %`, small, b, "shrink-b")}
       </div>
-      <SimNote />
+      <PreviewNote />
     </div>
   );
 }
@@ -241,11 +242,11 @@ export function RequestLog() {
   return (
     <div style={{ display: "grid", gap: 10 }} data-testid="request-log">
       <p className="small">
-        Every request this page has made since it opened, checked for your sketch&apos;s numbers (as typed and as contract-call words). Expected: live price reads (no parameters),
-        chain status, and the contract check only if you pressed it.
+        Every request this page has made since it opened, checked for your order&apos;s numbers (as typed and as contract-call words). Expected: the venue&apos;s market and
+        account reads, chain status, the contract check only if you pressed it, and orders you signed (sent straight to the venue, never to this site).
       </p>
       <p className={unasked.length ? "bad" : "good"} data-testid="request-verdict">
-        {fetches.length} requests · {carrying.length} carried your sketch{carrying.length ? ` (${carrying.length - unasked.length} by your own contract check)` : ""}
+        {fetches.length} requests · {carrying.length} carried your numbers{carrying.length ? ` (${carrying.length - unasked.length} by your own action)` : ""}
         {unasked.length ? ` · ${unasked.length} unexpected` : ""}
       </p>
       <ul className="netlog">
@@ -255,7 +256,7 @@ export function RequestLog() {
             <span className="u" title={e.url}>
               {e.url.replace(/^https?:\/\/[^/]+/, (h) => (typeof window !== "undefined" && h.endsWith(window.location.host) ? "" : h))}
             </span>
-            <span className={e.carries ? "bad" : "faint"}>{e.carries ? (e.declared ? "sketch, you asked" : "carries sketch") : e.bytes ? `${e.bytes} B` : "no body"}</span>
+            <span className={e.carries ? "bad" : "faint"}>{e.carries ? (e.declared ? "yours, you asked" : "carries your numbers") : e.bytes ? `${e.bytes} B` : "no body"}</span>
           </li>
         ))}
       </ul>

@@ -39,3 +39,6 @@ next-env.d.ts
 /contracts/cache/
 /contracts/lib/
 /.dbg/
+
+# local QA build (referensi/qa/e2e.sh)
+/.next-e2e/

@@ -1,0 +1,672 @@
+{
+"source": "GET https://api.rh.lighter.xyz/api/v1/orderBookDetails + /account?by=index (public), 2026-12-01T12:21:11.699Z",
+"markets": {
+"0": {
+"mark": "1713.18",
+"mmf": 120
+},
+"1": {
+"mark": "61309.7",
+"mmf": 120
+},
+"2": {
+"mark": "70.730",
+"mmf": 300
+},
+"3": {
+"mark": "73.805",
+"mmf": 240
+},
+"4": {
+"mark": "854.46",
+"mmf": 600
+},
+"5": {
+"mark": "2.9633",
+"mmf": 1200
+},
+"6": {
+"mark": "0.9570",
+"mmf": 300
+},
+"7": {
+"mark": "3.2787",
+"mmf": 600
+},
+"10": {
+"mark": "352.12",
+"mmf": 300
+},
+"11": {
+"mark": "256.40",
+"mmf": 300
+},
+"12": {
+"mark": "296.73",
+"mmf": 300
+},
+"13": {
+"mark": "636.98",
+"mmf": 300
+},
+"14": {
+"mark": "485.10",
+"mmf": 300
+},
+"15": {
+"mark": "159.04",
+"mmf": 300
+},
+"16": {
+"mark": "416.24",
+"mmf": 300
+},
+"18": {
+"mark": "139.97",
+"mmf": 300
+},
+"19": {
+"mark": "88.91",
+"mmf": 600
+},
+"22": {
+"mark": "139.32",
+"mmf": 600
+},
+"23": {
+"mark": "111.57",
+"mmf": 600
+},
+"24": {
+"mark": "51.976",
+"mmf": 600
+},
+"25": {
+"mark": "665.07",
+"mmf": 120
+},
+"26": {
+"mark": "737.46",
+"mmf": 120
+},
+"30": {
+"mark": "60.94",
+"mmf": 600
+},
+"31": {
+"mark": "712.40",
+"mmf": 600
+},
+"33": {
+"mark": "49.64",
+"mmf": 600
+},
+"34": {
+"mark": "170.845",
+"mmf": 600
+},
+"37": {
+"mark": "132.90",
+"mmf": 600
+},
+"40": {
+"mark": "3669.12",
+"mmf": 240
+},
+"41": {
+"mark": "44.4459",
+"mmf": 240
+},
+"42": {
+"mark": "1427.67",
+"mmf": 1200
+},
+"46": {
+"mark": "374.42",
+"mmf": 600
+},
+"4108": {
+"mark": "104.26",
+"mmf": 600
+},
+"4110": {
+"mark": "91.94",
+"mmf": 600
+}
+},
+"accounts": [
+{
+"collateral": "1801271.096931",
+"positions": [
+{
+"market_id": 0,
+"sign": 1,
+"position": "1994.6888",
+"avg_entry_price": "1669.48",
+"liquidation_price": "792.0857880854301",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 1,
+"sign": -1,
+"position": "19.91099",
+"avg_entry_price": "60780.0",
+"liquidation_price": "151440.9480018646",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 2,
+"sign": 1,
+"position": "49.862",
+"avg_entry_price": "70.236",
+"liquidation_price": "0",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 3,
+"sign": 1,
+"position": "17.143",
+"avg_entry_price": "73.668",
+"liquidation_price": "0",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 10,
+"sign": 1,
+"position": "2.1040",
+"avg_entry_price": "352.58",
+"liquidation_price": "0",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 11,
+"sign": -1,
+"position": "18.9904",
+"avg_entry_price": "255.75",
+"liquidation_price": "93105.07620201609",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 12,
+"sign": -1,
+"position": "2.3487",
+"avg_entry_price": "296.43",
+"liquidation_price": "751026.2561424476",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 13,
+"sign": 1,
+"position": "0.7059",
+"avg_entry_price": "638.30",
+"liquidation_price": "0",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 14,
+"sign": -1,
+"position": "5.4974",
+"avg_entry_price": "485.16",
+"liquidation_price": "321225.569666891",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 15,
+"sign": 1,
+"position": "8.8970",
+"avg_entry_price": "159.27",
+"liquidation_price": "0",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 16,
+"sign": -1,
+"position": "2.0100",
+"avg_entry_price": "416.36",
+"liquidation_price": "877649.3337566003",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 18,
+"sign": 1,
+"position": "28.0186",
+"avg_entry_price": "139.98",
+"liquidation_price": "0",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 24,
+"sign": -1,
+"position": "41.500",
+"avg_entry_price": "52.064",
+"liquidation_price": "41337.17188889042",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 25,
+"sign": 1,
+"position": "44.0489",
+"avg_entry_price": "661.74",
+"liquidation_price": "0",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 26,
+"sign": -1,
+"position": "173.3670",
+"avg_entry_price": "734.60",
+"liquidation_price": "11088.91319786145",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 31,
+"sign": -1,
+"position": "0.2833",
+"avg_entry_price": "711.38",
+"liquidation_price": "6048490.274648613",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 40,
+"sign": -1,
+"position": "3.4332",
+"avg_entry_price": "3655.40",
+"liquidation_price": "520262.69304372603",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 41,
+"sign": -1,
+"position": "92.39",
+"avg_entry_price": "44.3415",
+"liquidation_price": "19240.9858303574",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 42,
+"sign": 1,
+"position": "18.8200",
+"avg_entry_price": "1425.89",
+"liquidation_price": "0",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 4108,
+"sign": -1,
+"position": "36.1145",
+"avg_entry_price": "104.10",
+"liquidation_price": "47546.04060554493",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 4110,
+"sign": 1,
+"position": "25.8750",
+"avg_entry_price": "92.00",
+"liquidation_price": "0",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+}
+]
+},
+{
+"collateral": "304836.511431",
+"positions": [
+{
+"market_id": 0,
+"sign": -1,
+"position": "37.2875",
+"avg_entry_price": "1698.53",
+"liquidation_price": "8217.73686654775",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 1,
+"sign": 1,
+"position": "1.92910",
+"avg_entry_price": "61160.5",
+"liquidation_price": "0",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 2,
+"sign": 1,
+"position": "3259.881",
+"avg_entry_price": "64.426",
+"liquidation_price": "0",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 3,
+"sign": -1,
+"position": "60.893",
+"avg_entry_price": "107.865",
+"liquidation_price": "4009.920736066813",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 4,
+"sign": 1,
+"position": "18.3871",
+"avg_entry_price": "824.41",
+"liquidation_price": "0",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 5,
+"sign": -1,
+"position": "7080.18",
+"avg_entry_price": "3.7669",
+"liquidation_price": "33.917508611064875",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 6,
+"sign": 1,
+"position": "4381.84",
+"avg_entry_price": "1.3766",
+"liquidation_price": "0",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 7,
+"sign": 1,
+"position": "14206.05",
+"avg_entry_price": "5.0230",
+"liquidation_price": "0",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 10,
+"sign": -1,
+"position": "424.8843",
+"avg_entry_price": "345.20",
+"liquidation_price": "912.9383346352778",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 11,
+"sign": 1,
+"position": "8.8707",
+"avg_entry_price": "250.14",
+"liquidation_price": "0",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 12,
+"sign": 1,
+"position": "30.0195",
+"avg_entry_price": "275.05",
+"liquidation_price": "0",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 15,
+"sign": 1,
+"position": "11.6068",
+"avg_entry_price": "160.08",
+"liquidation_price": "0",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 16,
+"sign": 1,
+"position": "70.5574",
+"avg_entry_price": "353.59",
+"liquidation_price": "0",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 18,
+"sign": -1,
+"position": "191.8685",
+"avg_entry_price": "135.83",
+"liquidation_price": "1382.057376868406",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 19,
+"sign": -1,
+"position": "7.8955",
+"avg_entry_price": "109.97",
+"liquidation_price": "29414.354838394458",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 22,
+"sign": -1,
+"position": "0.5765",
+"avg_entry_price": "159.50",
+"liquidation_price": "401768.1906965194",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 23,
+"sign": -1,
+"position": "24.1896",
+"avg_entry_price": "107.78",
+"liquidation_price": "9683.472846576356",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 24,
+"sign": 1,
+"position": "345.776",
+"avg_entry_price": "91.700",
+"liquidation_price": "0",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 25,
+"sign": -1,
+"position": "61.5408",
+"avg_entry_price": "657.44",
+"liquidation_price": "4605.788758228675",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 26,
+"sign": -1,
+"position": "33.8561",
+"avg_entry_price": "730.07",
+"liquidation_price": "7900.682258600348",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 30,
+"sign": -1,
+"position": "22.7527",
+"avg_entry_price": "94.00",
+"liquidation_price": "10237.312906492127",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 31,
+"sign": -1,
+"position": "3.5168",
+"avg_entry_price": "791.65",
+"liquidation_price": "66550.34184529784",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 33,
+"sign": 1,
+"position": "202.4566",
+"avg_entry_price": "53.47",
+"liquidation_price": "0",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 34,
+"sign": -1,
+"position": "9.747",
+"avg_entry_price": "196.880",
+"liquidation_price": "23925.78304447968",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 37,
+"sign": -1,
+"position": "450.1398",
+"avg_entry_price": "134.04",
+"liquidation_price": "647.3414235478476",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 40,
+"sign": 1,
+"position": "96.9986",
+"avg_entry_price": "3734.55",
+"liquidation_price": "1076.5935015133982",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 41,
+"sign": 1,
+"position": "4006.54",
+"avg_entry_price": "43.2504",
+"liquidation_price": "0",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 42,
+"sign": -1,
+"position": "26.6070",
+"avg_entry_price": "1360.99",
+"liquidation_price": "9663.546995448163",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 46,
+"sign": 1,
+"position": "2.4117",
+"avg_entry_price": "414.19",
+"liquidation_price": "0",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 4110,
+"sign": 1,
+"position": "1.4489",
+"avg_entry_price": "88.94",
+"liquidation_price": "0",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+}
+]
+},
+{
+"collateral": "163310.413598",
+"positions": [
+{
+"market_id": 0,
+"sign": -1,
+"position": "47.5230",
+"avg_entry_price": "1712.16",
+"liquidation_price": "5060.696811707774",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 1,
+"sign": -1,
+"position": "0.85714",
+"avg_entry_price": "61246.9",
+"liquidation_price": "246885.0806645222",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 2,
+"sign": -1,
+"position": "205.319",
+"avg_entry_price": "70.396",
+"liquidation_price": "831.9910747533049",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 3,
+"sign": -1,
+"position": "44.304",
+"avg_entry_price": "73.684",
+"liquidation_price": "3622.060469989087",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+}
+]
+},
+{
+"collateral": "49020.553891",
+"positions": [
+{
+"market_id": 0,
+"sign": -1,
+"position": "53.3240",
+"avg_entry_price": "1710.13",
+"liquidation_price": "2336.181474952287",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+},
+{
+"market_id": 1,
+"sign": -1,
+"position": "5.00000",
+"avg_entry_price": "59218.7",
+"liquidation_price": "67950.57367407114",
+"margin_mode": 0,
+"allocated_margin": "0.000000"
+}
+]
+}
+]
+}

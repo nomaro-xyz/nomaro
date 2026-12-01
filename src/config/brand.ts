@@ -33,12 +33,12 @@ export const BRAND = {
   domain: DOMAIN,
   url: `https://${DOMAIN}`,
   tokenName: "Nomaro",
-  /** The order's slogan. "In the works" stays true: real trading and token features are not built. */
-  slogan: "A private perp simulator in the works.",
-  tagline: "See how price moves affect your margin before you trade.",
-  category: "Private margin simulator for perpetual positions",
+  /** Owner decision 1 Dec 2026: Nomaro trades for real through the venue, so the slogan says so. */
+  slogan: "A perp trading cockpit on Robinhood Chain.",
+  tagline: "See how price moves affect your margin, then trade with your own keys.",
+  category: "Perpetual trading interface with a pre-trade margin preview",
   chainName: "Robinhood Chain",
-  description: `${NAME} is a margin simulator for perpetual positions that runs entirely in your browser. Sketch a long or short with entry, size and margin, drag the price, and read the profit or loss, its share of your margin, what is left and the approximate liquidation price. Reference prices come from Chainlink feeds on Robinhood Chain. A sketch can be sealed on chain as a hash before a check time and revealed later, so a stress test cannot be picked after the fact.`,
+  description: `${NAME} is a trading interface for perpetual futures on Lighter, the perp venue live on Robinhood Chain. Before you send an order, drag the price and read the profit or loss, its share of your margin, what is left and the liquidation price by the venue's own rule. Orders are signed in your browser with an API key that only your wallet can register, and go straight to the venue; ${NAME} never holds funds. A trade plan can be sealed on chain as a hash before a check time and revealed later.`,
   x: X_HANDLE ? `https://x.com/${X_HANDLE}` : "",
   hasX: X_HANDLE.length > 0,
   xHandle: X_HANDLE ? `@${X_HANDLE}` : "",
@@ -122,7 +122,7 @@ export function chartUrl(address: string): string | null {
 /**
  * Where $NOMARO launches: TBA in public copy. Internal note: Pons on Robinhood Chain is the likely launchpad, as for the
  * owner's other launches. Before the CA is real, the buy button opens the launchpad home and says "At launch".
- * The simulator never needs the token.
+ * Trading never needs the token.
  */
 export const LAUNCHPAD = {
   name: "Pons",

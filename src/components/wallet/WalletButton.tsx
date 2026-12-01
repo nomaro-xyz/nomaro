@@ -97,7 +97,7 @@ function WalletDialog({ onClose }: { onClose: () => void }) {
         <div className="nm-modal-head">
           <div className="min-w-0">
             <h2 id="wallet-title">Connect wallet</h2>
-            <p>The margin simulator needs no wallet and never sends your sketch anywhere. Connecting shares your address only; it is needed to seal a sketch commitment on chain or reveal one later. Every transaction opens in your wallet for you to read and sign. This site never holds a key or funds.</p>
+            <p>Connect the wallet that owns your Lighter account. Connecting shares your address; to trade, your wallet signs the venue&apos;s key registration text once, and sealing a plan sends a transaction you read and sign in the wallet. This site never holds your wallet key or funds.</p>
           </div>
           <button type="button" aria-label="Close" onClick={close} className="nm-iconbtn shrink-0">
             <CloseIcon size={16} />

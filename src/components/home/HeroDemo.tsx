@@ -31,7 +31,7 @@ export function HeroDemo() {
   return (
     <div className="glowcard hero-late" style={{ padding: 18, display: "grid", gap: 12, maxWidth: 380 }} onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)} data-testid="hero-demo">
       <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
-        <span className="pill-label">Example · simulation</span>
+        <span className="pill-label">Example · preview</span>
         <span className="tiny">long {usd(EX.notional, 0)} · margin {usd(EX.margin, 0)}</span>
       </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>

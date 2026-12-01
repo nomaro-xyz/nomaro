@@ -9,7 +9,7 @@ export default function NotFound() {
       </h1>
       <p className="lead" style={{ marginTop: 10 }}>
         <Link href="/cockpit" className="good">
-          Open the simulator
+          Open the cockpit
         </Link>{" "}
         or go <Link href="/">home</Link>.
       </p>

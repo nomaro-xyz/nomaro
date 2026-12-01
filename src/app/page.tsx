@@ -44,12 +44,12 @@ export default function Home() {
                 </span>
               </h1>
               <p className="lead hero-late" style={{ marginTop: 18, maxWidth: 560 }}>
-                Sketch a long or short, drag the price, and read what it does to your margin: profit or loss, its share of the margin, what is left and roughly where liquidation
-                sits. It all runs in your browser, with Chainlink prices from {BRAND.chainName}.
+                Pick a market on Lighter, the perp venue live on {BRAND.chainName}, drag the price and read what it does to your margin before you send: profit or loss, its
+                share of the margin, what is left and where the venue&apos;s rule puts liquidation. Orders are signed in your browser and go straight to the venue.
               </p>
               <div className="hero-late" style={{ display: "flex", gap: 10, marginTop: 26, flexWrap: "wrap" }}>
                 <Link href="/cockpit" className="btn white" data-testid="hero-cta">
-                  Open the simulator <ArrowRight size={14} />
+                  Open the cockpit <ArrowRight size={14} />
                 </Link>
                 <Link href="/method" className="btn dark">
                   How the math works
@@ -72,13 +72,13 @@ export default function Home() {
       <section className="frame pad" style={{ paddingTop: 110, paddingBottom: 40, textAlign: "center" }}>
         <span className="pill-label rv">Features</span>
         <h2 className="h2" style={{ marginTop: 14 }}>
-          <Ink text="Why trade the sketch first" />
+          <Ink text="Read the margin before you trade" />
         </h2>
         <div className="grid2" style={{ gap: 16, marginTop: 40, textAlign: "left" }}>
           <Feature k="Margin, not price" t="Read a move as a share of your margin" d="A 3 % move sounds small. On a $1,000 position with $100 margin it is $30, or 30 % of the margin. The gauge shows what is left as you drag." visual={<GaugeVisual />} />
           <Feature k="Shrink and compare" t="Two sizes, same move, side by side" d="Halve the position and watch the loss share halve with it. The comparison uses the same price and the same margin, so only size changes." visual={<BarsVisual />} />
-          <Feature k="Stays on your device" t="No request carries your sketch" d="The math runs in the page. A request log lists everything the page fetched and flags any request containing your numbers. Saved sketches stay in local storage." visual={<LogVisual />} />
-          <Feature k="Sealed before, revealed after" t="Stress tests that cannot be picked later" d="Seal a hash of the sketch before a check time. After it, reveal once and the contract settles it at the first Chainlink round of the feed you named." visual={<StampVisual />} />
+          <Feature k="Your keys, your venue" t="Orders go from your browser to the venue" d="Your wallet registers a trading key on the venue; the key stays in this browser. Orders are signed here and posted straight to Lighter. Nomaro's server never sees a key, a signature or an order." visual={<LogVisual />} />
+          <Feature k="Sealed before, revealed after" t="A trade plan you cannot rewrite later" d="Optional: seal a hash of a trade plan before a check time. After it, reveal once and the contract settles it at the first Chainlink round of the feed you named." visual={<StampVisual />} />
         </div>
       </section>
 
@@ -100,7 +100,7 @@ export default function Home() {
           </h2>
           <div className="card tablecard rv" style={{ maxWidth: 820, margin: "40px auto 0", padding: 22, textAlign: "left" }}>
             <h3 className="h4">Long $1,000 position, price down 3 %</h3>
-            <p className="tiny" style={{ marginTop: 4 }}>Computed with the simulator&apos;s margin math; maintenance rate 0.5 %, fees and funding 0. Simulation, not a quote from any venue.</p>
+            <p className="tiny" style={{ marginTop: 4 }}>Computed with Nomaro&apos;s preview math; maintenance rate 0.5 %, fees and funding 0. An illustration, not a quote from the venue.</p>
             <div className="scrollx" style={{ marginTop: 14 }}>
               <table className="tbl" data-testid="home-table">
                 <thead className="thead">
@@ -155,12 +155,13 @@ export default function Home() {
             </h2>
             <div className="card rowrise" style={{ marginTop: 18, padding: 6 }}>
               {[
-                ["Simulator", "Long or short, entry, size, margin, fees, funding, maintenance rate; price slider; move table; shrink compare.", true],
-                ["Live reference prices", "Chainlink ETH / USD and five stock-token feeds on Robinhood Chain, with round time and stale labels.", true],
+                ["Trading on Lighter", "Live markets, mark, index and funding from the venue; market and limit orders, leverage up to each market's maximum, reduce-only, cancel, close. Signed in your browser, executed by the venue.", true],
+                ["Your account from the venue", "Collateral, positions, entry, unrealized PnL, the venue's liquidation price and open orders, read with your own key.", true],
+                ["Pre-trade preview", "Drag the price before you send: PnL, share of margin, margin left, liquidation by the venue's published rule; move table and shrink compare.", true],
                 ["Contract cross-check", "Your browser asks the contract's own margin math and compares every field.", true],
-                ["Seal and reveal", sealLive() ? "Commit-reveal on NomaroSketchSeal, live on Robinhood Chain and checked byte for byte against this build." : "Commit-reveal on NomaroSketchSeal. The contract is written and tested; sealing with a wallet opens once it is deployed.", true],
-                ["Real perpetual trading", "Concept. No venue is assumed and nothing here places orders.", false],
-                ["Token features", "Concept until built. The simulator never needs the token.", false],
+                ["Seal a trade plan", sealLive() ? "Optional commit-reveal on NomaroSketchSeal, live on Robinhood Chain and checked byte for byte against this build." : "Optional commit-reveal on NomaroSketchSeal.", true],
+                ["Deposits and withdrawals", "Not in Nomaro. Funds stay on the venue; deposit and withdraw on Lighter's own app.", false],
+                ["Token features", "Concept until built. Trading never needs the token.", false],
               ].map(([t, d, ok]) => (
                 <div key={String(t)} style={{ display: "flex", gap: 12, padding: "12px 14px", borderTop: "1px solid var(--line)" }}>
                   <span className={ok ? "good" : "faint"} style={{ paddingTop: 2 }}>
@@ -168,7 +169,7 @@ export default function Home() {
                   </span>
                   <div>
                     <div style={{ fontWeight: 500 }}>
-                      {t} {ok ? null : <span className="badge concept">Concept</span>}
+                      {t} {ok ? null : <span className="badge concept">{t === "Token features" ? "Concept" : "On the venue"}</span>}
                     </div>
                     <div className="small">{d}</div>
                   </div>
@@ -182,7 +183,7 @@ export default function Home() {
       <section className="frame pad faq" style={{ paddingBottom: 90 }}>
         <span className="pill-label rv">Questions</span>
         <h2 className="h2" style={{ marginTop: 12, marginBottom: 18 }}>
-          <Ink text="Before you open the simulator" />
+          <Ink text="Before you trade" />
         </h2>
         {FAQ.map((f) => (
           <details key={f.q}>
@@ -209,13 +210,13 @@ export default function Home() {
           </g>
         </svg>
         <div style={{ position: "relative" }}>
-          <h2 className="h2">Sketch it before you size it.</h2>
+          <h2 className="h2">Read it before you size it.</h2>
           <p className="lead" style={{ marginTop: 10 }}>
-            Free, in your browser, no wallet needed.
+            The preview needs no wallet. Trading needs your wallet and a funded Lighter account.
           </p>
           <div style={{ marginTop: 22, display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
             <Link href="/cockpit" className="btn white">
-              Open the simulator
+              Open the cockpit
             </Link>
             <Link href="/privacy" className="btn dark">
               What leaves the page
@@ -281,9 +282,9 @@ function LogVisual() {
   return (
     <div className="mono tiny" style={{ width: "84%", display: "grid", gap: 6 }}>
       {[
-        ["GET", "/api/feeds", "no body"],
-        ["GET", "/api/chain", "no body"],
-        ["POST", "/api/rpc", "eth_blockNumber"],
+        ["GET", "venue /orderBookDetails", "no body"],
+        ["GET", "venue /account", "your index"],
+        ["POST", "venue /sendTx", "signed order"],
       ].map(([m, u, b]) => (
         <div key={u} style={{ display: "flex", justifyContent: "space-between", gap: 8, borderBottom: "1px solid var(--line)", paddingBottom: 5 }}>
           <span className="faint">{m}</span>
@@ -292,7 +293,7 @@ function LogVisual() {
         </div>
       ))}
       <div className="good" style={{ marginTop: 4 }}>
-        carried your sketch: 0
+        keys sent to this site: 0
       </div>
     </div>
   );

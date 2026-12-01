@@ -5,7 +5,7 @@ import { BRAND, CHAIN, hasGithub } from "@/config/brand";
 export const OG_V = "d177e73e";
 export const OG_ALT = `${BRAND.name}: ${BRAND.slogan} ${BRAND.tagline}`;
 
-export const HOME_TITLE = `${BRAND.name} | Private margin simulator for perpetual positions`;
+export const HOME_TITLE = `${BRAND.name} | Perp trading cockpit on Robinhood Chain`;
 export const HOME_DESCRIPTION = `Sketch a long or short, drag the price and see the profit or loss, its share of your margin, what is left and the approximate liquidation price. Runs in your browser; reference prices from Chainlink on ${BRAND.chainName}.`;
 
 /** Per-route metadata: unique title, description, canonical URL on the production domain, matching share cards. */
@@ -47,7 +47,7 @@ export const appLd = {
   url: `${BRAND.url}/cockpit`,
   applicationCategory: "FinanceApplication",
   operatingSystem: "Any (web browser)",
-  description: `Margin simulator for linear perpetual positions. All calculation runs in the browser; reference prices from Chainlink feeds on ${CHAIN.name}.`,
+  description: `Trading interface for perpetual futures on Lighter on ${CHAIN.name}, with a pre-trade margin preview. Orders are signed in the browser and sent to the venue.`,
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
 };
 

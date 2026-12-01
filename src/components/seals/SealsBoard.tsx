@@ -113,9 +113,9 @@ export function SealsBoard() {
           </div>
           {loading && !data ? <p className="small" style={{ padding: 14 }}>Reading the contract&apos;s events…</p> : null}
           {error ? <p className="alert" style={{ padding: 14 }}>{error}</p> : null}
-          {data && data.seals.length === 0 ? <p className="small" style={{ padding: 14 }} data-testid="seals-empty">{data.deployed ? "No seals yet." : "No contract yet, so no seals. You can still dry-run a seal in the simulator."}</p> : null}
+          {data && data.seals.length === 0 ? <p className="small" style={{ padding: 14 }} data-testid="seals-empty">{data.deployed ? "No seals yet." : "No contract yet, so no seals. You can still dry-run a seal in the cockpit."}</p> : null}
           <p className="tiny" style={{ padding: "4px 14px 14px" }}>
-            Revealed sizes: {data?.seals.filter((s) => s.reveal).map((s) => `#${s.id} ${usd(BigInt(s.reveal!.sketch.notional), 0)}`).join(", ") || "none"}. A sealed row shows only its hash until its owner reveals it. Results are simulations of a sketch, not trades.
+            Revealed sizes: {data?.seals.filter((s) => s.reveal).map((s) => `#${s.id} ${usd(BigInt(s.reveal!.sketch.notional), 0)}`).join(", ") || "none"}. A sealed row shows only its hash until its owner reveals it. A sealed plan is a record, not a trade; trades happen on the venue.
           </p>
         </div>
         {data?.sealers.length ? (
