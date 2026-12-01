@@ -3,6 +3,9 @@ import { CaBox } from "@/components/site/CaCopy";
 import { pageMeta } from "@/lib/seo";
 import { BRAND, LAUNCHPAD, TOKEN, buyUrl, chartUrl } from "@/config/brand";
 
+/** sha256 prefix of public/brand/token.webp (the owner's NOMARO.jpg at 512). */
+const TOKEN_LOGO_V = "dedaf1dc";
+
 export const metadata = pageMeta({ path: "/token", title: `${BRAND.symbol} token | Nomaro`, description: `${BRAND.symbol} is the community token of ${BRAND.name} on ${BRAND.chainName}. The simulator never needs it.` });
 
 export default function Token() {
@@ -12,6 +15,13 @@ export default function Token() {
       <PageHead label="Token" title={`${BRAND.symbol} on ${BRAND.chainName}`} lead={`${BRAND.symbol} is a community token. The simulator, the contract check and sealing work without it, and nothing on this site promises a value or a return.`} />
       <div className="frame pad" style={{ paddingBottom: 90, display: "grid", gap: 20, maxWidth: 880 }}>
         <div className="card" style={{ padding: 20, display: "grid", gap: 12 }} data-testid="token-card">
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <img src={`/brand/token.webp?v=${TOKEN_LOGO_V}`} alt={`${BRAND.symbol} token logo`} width={56} height={56} style={{ width: 56, height: 56, borderRadius: 12 }} data-testid="token-logo" />
+            <div style={{ display: "grid", gap: 2 }}>
+              <strong>{BRAND.tokenName}</strong>
+              <span className="small">{BRAND.symbol}</span>
+            </div>
+          </div>
           <div className="kv">
             <span>Name</span>
             <span>{BRAND.tokenName}</span>
