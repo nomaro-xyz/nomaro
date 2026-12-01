@@ -6,7 +6,7 @@ A private perp simulator in the works. See how price moves affect your margin be
 
 ## Read this before anything else
 
-This repository is the working code behind https://nomaro.xyz.
+This repository (https://github.com/nomaro-xyz/nomaro) is the working code behind https://nomaro.xyz.
 
 - **What runs today.** The simulator at `/cockpit`: side, entry, size, margin, fee per side, funding and a maintenance rate (fees and funding default to 0 and are your own inputs), a price slider, a profit-and-loss curve, a move table, a side-by-side "shrink the position" comparison, saved sketches in local storage, and a log of every request the page makes.
 - **What stays private.** All math runs in the page. No route of the site accepts sketch inputs, the sketch never goes into the URL, and the end-to-end test asserts that no request carries the sketch's numbers. The one exception is the optional contract check, which sends the sketch from your browser straight to a public Robinhood Chain RPC when you press it.

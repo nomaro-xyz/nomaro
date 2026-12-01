@@ -21,8 +21,8 @@ const TICKER = "NOMARO";
 const DOMAIN = "nomaro.xyz";
 /** X account of the project. The order gave only https://x.com/ (no handle yet), so every X link stays hidden. */
 const X_HANDLE: string = "";
-/** Public source repository: none yet, so the link stays hidden. */
-const GITHUB = "https://github.com/";
+/** Public source repository (footer link, JSON-LD sameAs, llms.txt, /api/proof). */
+const GITHUB = "https://github.com/nomaro-xyz/nomaro";
 
 export const BRAND = {
   name: NAME,
