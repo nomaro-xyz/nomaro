@@ -58,17 +58,17 @@ export function HeroSurface() {
     <svg ref={ref} className="surface" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true">
       <defs>
         <linearGradient id="sf" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#6fe3bf" stopOpacity="0.55" />
-          <stop offset="1" stopColor="#00b382" stopOpacity="0.05" />
+          <stop offset="0" stopColor="#e1ff66" stopOpacity="0.55" />
+          <stop offset="1" stopColor="#ccff00" stopOpacity="0.05" />
         </linearGradient>
         <radialGradient id="sg" cx="0.52" cy="0.35" r="0.6">
-          <stop offset="0" stopColor="#00b382" stopOpacity="0.35" />
-          <stop offset="1" stopColor="#00b382" stopOpacity="0" />
+          <stop offset="0" stopColor="#ccff00" stopOpacity="0.35" />
+          <stop offset="1" stopColor="#ccff00" stopOpacity="0" />
         </radialGradient>
       </defs>
       <rect width={W} height={H} fill="url(#sg)" />
       {d.map((p, i) => (
-        <path key={i} className="ln" d={p} fill="none" stroke={i === 9 ? "#b8ddd0" : "url(#sf)"} strokeWidth={i === 9 ? 1.6 : 1} opacity={i === 9 ? 0.9 : 0.35 + (i / LINES) * 0.5} />
+        <path key={i} className="ln" d={p} fill="none" stroke={i === 9 ? "#e2eac4" : "url(#sf)"} strokeWidth={i === 9 ? 1.6 : 1} opacity={i === 9 ? 0.9 : 0.35 + (i / LINES) * 0.5} />
       ))}
     </svg>
   );

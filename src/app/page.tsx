@@ -200,11 +200,11 @@ export default function Home() {
         <div className="glow" aria-hidden="true" />
         <svg className="arcs" viewBox="0 0 980 980" aria-hidden="true">
           <g className="r1">
-            <circle cx="490" cy="490" r="300" fill="none" stroke="rgb(111 227 191 / 0.25)" strokeDasharray="2 10" />
+            <circle cx="490" cy="490" r="300" fill="none" stroke="rgb(225 255 102 / 0.25)" strokeDasharray="2 10" />
             <circle cx="490" cy="490" r="420" fill="none" stroke="rgb(255 255 255 / 0.08)" />
           </g>
           <g className="r2">
-            <circle cx="490" cy="490" r="360" fill="none" stroke="rgb(0 179 130 / 0.3)" strokeDasharray="60 18" />
+            <circle cx="490" cy="490" r="360" fill="none" stroke="rgb(204 255 0 / 0.3)" strokeDasharray="60 18" />
           </g>
         </svg>
         <div style={{ position: "relative" }}>
@@ -234,7 +234,7 @@ function Feature({ k, t, d, visual }: { k: string; t: string; d: string; visual:
       </span>
       <h3 className="h4">{t}</h3>
       <p className="small">{d}</p>
-      <div style={{ marginTop: 8, borderRadius: 10, background: "radial-gradient(80% 90% at 50% 100%, rgb(0 179 130 / 0.18), #0b0d11)", border: "1px solid var(--line)", height: 170, display: "grid", placeItems: "center", overflow: "hidden" }}>
+      <div style={{ marginTop: 8, borderRadius: 10, background: "radial-gradient(80% 90% at 50% 100%, rgb(204 255 0 / 0.18), #0b0d11)", border: "1px solid var(--line)", height: 170, display: "grid", placeItems: "center", overflow: "hidden" }}>
         {visual}
       </div>
     </div>
@@ -245,10 +245,10 @@ function GaugeVisual() {
   return (
     <svg viewBox="0 0 200 120" width="210" aria-hidden="true">
       <path d="M20,100 A80,80 0 0 1 180,100" stroke="rgb(255 255 255 / 0.1)" strokeWidth="12" fill="none" />
-      <path d="M20,100 A80,80 0 0 1 124,24" stroke="#00b382" strokeWidth="12" fill="none" className="draw" style={{ ["--len" as string]: 170 }} />
+      <path d="M20,100 A80,80 0 0 1 124,24" stroke="#ccff00" strokeWidth="12" fill="none" className="draw" style={{ ["--len" as string]: 170 }} />
       <line x1="100" y1="100" x2="62" y2="48" stroke="#eef1f0" strokeWidth="2.5" strokeLinecap="round" />
-      <circle cx="100" cy="100" r="6" fill="#16171b" stroke="#00b382" strokeWidth="2" />
-      <text x="100" y="118" textAnchor="middle" fontSize="12" fill="#b8ddd0">
+      <circle cx="100" cy="100" r="6" fill="#16171b" stroke="#ccff00" strokeWidth="2" />
+      <text x="100" y="118" textAnchor="middle" fontSize="12" fill="#e2eac4">
         70 % of margin left
       </text>
     </svg>
@@ -305,7 +305,7 @@ function StampVisual() {
         <br />
         0x8bfb…b2f2
       </div>
-      <div className="stamp" style={{ position: "absolute", top: 18, border: "2px solid #6fe3bf", color: "#6fe3bf", borderRadius: 8, padding: "4px 12px", fontWeight: 700, letterSpacing: "0.12em", transform: "rotate(-4deg)", background: "rgb(9 11 15 / 0.7)" }}>
+      <div className="stamp" style={{ position: "absolute", top: 18, border: "2px solid #e1ff66", color: "#e1ff66", borderRadius: 8, padding: "4px 12px", fontWeight: 700, letterSpacing: "0.12em", transform: "rotate(-4deg)", background: "rgb(9 11 15 / 0.7)" }}>
         SEALED
       </div>
     </div>
@@ -318,21 +318,21 @@ function RingVisual() {
       <svg viewBox="0 0 400 400" width="100%" style={{ maxWidth: 400 }}>
         <defs>
           <radialGradient id="rg" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0" stopColor="#00b382" stopOpacity="0.25" />
-            <stop offset="1" stopColor="#00b382" stopOpacity="0" />
+            <stop offset="0" stopColor="#ccff00" stopOpacity="0.25" />
+            <stop offset="1" stopColor="#ccff00" stopOpacity="0" />
           </radialGradient>
         </defs>
         <circle cx="200" cy="200" r="190" fill="url(#rg)" />
         <g className="spin-slow">
-          <circle cx="200" cy="200" r="170" fill="none" stroke="#6fe3bf" strokeOpacity="0.5" strokeDasharray="1 9" strokeWidth="3" />
+          <circle cx="200" cy="200" r="170" fill="none" stroke="#e1ff66" strokeOpacity="0.5" strokeDasharray="1 9" strokeWidth="3" />
         </g>
         <g className="spin-rev">
           <circle cx="200" cy="200" r="140" fill="none" stroke="rgb(255 255 255 / 0.25)" strokeWidth="10" strokeDasharray="160 40 60 40" />
         </g>
         <circle cx="200" cy="200" r="104" fill="none" stroke="rgb(255 255 255 / 0.12)" strokeWidth="18" />
-        <path d="M110,230 A95,95 0 0 1 290,230" fill="none" stroke="#00b382" strokeWidth="6" strokeLinecap="round" />
+        <path d="M110,230 A95,95 0 0 1 290,230" fill="none" stroke="#ccff00" strokeWidth="6" strokeLinecap="round" />
         <line x1="200" y1="200" x2="150" y2="140" stroke="#eef1f0" strokeWidth="4" strokeLinecap="round" />
-        <circle cx="200" cy="200" r="14" fill="#16171b" stroke="#b8ddd0" strokeWidth="3" />
+        <circle cx="200" cy="200" r="14" fill="#16171b" stroke="#e2eac4" strokeWidth="3" />
       </svg>
     </div>
   );

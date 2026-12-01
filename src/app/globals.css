@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /*
- * Nomaro — dark green trading-terminal language (landing + app references measured from images, referensi/recon-ui/NOTES.txt).
- * The variable names --amber* are the site's ACCENT slot (green here); --coral is the loss red, --sage the gain green.
+ * Nomaro — dark trading-terminal language with the logo lime accent (landing + app references measured from images, referensi/recon-ui/NOTES.txt).
+ * The variable names --amber* are the site's ACCENT slot (the logo lime #ccff00, dark text on its fills); --coral is the loss red, --sage the gain/healthy green (kept distinct from the accent).
  */
 
 @theme {
@@ -11,7 +11,7 @@
   --color-ink: #eef1f0;
   --color-muted: rgb(238 241 240 / 0.62);
   --color-faint: rgb(238 241 240 / 0.4);
-  --color-amber: #00b382;
+  --color-amber: #ccff00;
   --color-coral: #f23645;
   --color-sage: #16c784;
 }
@@ -26,13 +26,13 @@
   --ink: #eef1f0;
   --muted: rgb(238 241 240 / 0.62);
   --faint: rgb(238 241 240 / 0.4);
-  --amber: #00b382;
+  --amber: #ccff00;
   --blue: #1e95e6;
-  --amber-hi: #6fe3bf;
-  --amber-lo: #00875f;
+  --amber-hi: #e1ff66;
+  --amber-lo: #8db300;
   --coral: #f23645;
   --sage: #16c784;
-  --cream: #b8ddd0;
+  --cream: #e2eac4;
   --good: var(--sage);
   --bad: var(--coral);
   --frame: 1170px;
@@ -69,7 +69,7 @@
     text-decoration: none;
   }
   ::selection {
-    background: rgb(0 179 130 / 0.35);
+    background: rgb(204 255 0 / 0.35);
   }
   :focus-visible {
     outline: 2px solid var(--amber);
@@ -92,7 +92,7 @@
     top: 8px;
     z-index: 100;
     background: var(--amber);
-    color: #04140e;
+    color: #0b0f00;
     padding: 6px 12px;
     border-radius: 8px;
   }
@@ -124,7 +124,7 @@
     height: 34px;
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
-    background-image: radial-gradient(rgb(184 221 208 / 0.16) 0.9px, transparent 1.1px);
+    background-image: radial-gradient(rgb(226 234 196 / 0.16) 0.9px, transparent 1.1px);
     background-size: 6px 6px;
   }
   .band::before,
@@ -137,7 +137,7 @@
     margin-top: -3.5px;
     border-radius: 50%;
     background: var(--amber);
-    box-shadow: 0 0 10px rgb(0 179 130 / 0.6);
+    box-shadow: 0 0 10px rgb(204 255 0 / 0.6);
   }
   .band::before {
     left: calc(50% - min(var(--frame), calc(100% - 40px)) / 2 - 3.5px);
@@ -232,7 +232,7 @@
   /* ---------- announcement + header ---------- */
   .nm-bar {
     background: var(--amber);
-    color: #04140e;
+    color: #0b0f00;
     font-size: 14px;
     min-height: 40px;
     display: flex;
@@ -247,7 +247,7 @@
     background: #00a576;
   }
   .nm-bar .pill {
-    border: 1px solid rgb(4 20 14 / 0.35);
+    border: 1px solid rgb(11 15 0 / 0.35);
     border-radius: 999px;
     padding: 1px 10px;
     font-size: 12px;
@@ -374,7 +374,7 @@
   .btn.primary {
     background: var(--amber);
     border-color: var(--amber-lo);
-    color: #04140e;
+    color: #0b0f00;
   }
   .btn.primary:hover {
     filter: brightness(1.1);
@@ -421,8 +421,8 @@
   }
   .chip.amber {
     color: var(--amber-hi);
-    border-color: rgb(0 179 130 / 0.35);
-    background: rgb(0 179 130 / 0.08);
+    border-color: rgb(204 255 0 / 0.35);
+    background: rgb(204 255 0 / 0.08);
   }
   .chip.good {
     color: var(--sage);
@@ -448,8 +448,8 @@
   }
   .badge.sim {
     color: var(--amber-hi);
-    border-color: rgb(0 179 130 / 0.45);
-    background: rgb(0 179 130 / 0.08);
+    border-color: rgb(204 255 0 / 0.45);
+    background: rgb(204 255 0 / 0.08);
   }
   .badge.live {
     color: var(--sage);
@@ -458,7 +458,7 @@
   .badge.stale,
   .badge.concept {
     color: var(--cream);
-    border-color: rgb(184 221 208 / 0.3);
+    border-color: rgb(226 234 196 / 0.3);
     border-style: dashed;
   }
   .dot {
@@ -601,7 +601,7 @@
   }
   .note {
     border-left: 2px solid var(--amber);
-    background: rgb(0 179 130 / 0.06);
+    background: rgb(204 255 0 / 0.06);
     padding: 10px 12px;
     border-radius: 0 8px 8px 0;
     font-size: 13px;
@@ -703,7 +703,7 @@
     border: 1px solid var(--line-2);
     border-radius: 18px;
     background:
-      radial-gradient(120% 80% at 50% 0%, rgb(0 179 130 / 0.07), transparent 60%),
+      radial-gradient(120% 80% at 50% 0%, rgb(204 255 0 / 0.07), transparent 60%),
       linear-gradient(180deg, #111418, #0b0d11);
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04);
     transition: box-shadow 0.4s ease, border-color 0.4s ease;
@@ -864,8 +864,8 @@
     margin-top: -12px;
     border-radius: 5px;
     background: var(--amber);
-    border: 2px solid #04140e;
-    box-shadow: 0 0 0 4px rgb(0 179 130 / 0.18), 0 6px 18px rgb(0 0 0 / 0.5);
+    border: 2px solid #0b0f00;
+    box-shadow: 0 0 0 4px rgb(204 255 0 / 0.18), 0 6px 18px rgb(0 0 0 / 0.5);
     transition: transform 0.15s ease;
   }
   .slider::-moz-range-thumb {
@@ -873,7 +873,7 @@
     height: 24px;
     border-radius: 5px;
     background: var(--amber);
-    border: 2px solid #04140e;
+    border: 2px solid #0b0f00;
   }
   .slider:hover::-webkit-slider-thumb {
     transform: scaleY(1.12);
@@ -882,7 +882,7 @@
     outline: none;
   }
   .slider:focus-visible::-webkit-slider-thumb {
-    box-shadow: 0 0 0 4px rgb(0 179 130 / 0.45);
+    box-shadow: 0 0 0 4px rgb(204 255 0 / 0.45);
   }
   /* gauge */
   .gauge {
@@ -949,7 +949,7 @@
     white-space: nowrap;
   }
   .tbl tr.on td {
-    background: rgb(0 179 130 / 0.07);
+    background: rgb(204 255 0 / 0.07);
   }
   .tbl .r {
     text-align: right;
@@ -1092,7 +1092,7 @@
     width: 900px;
     height: 600px;
     transform: translate(-50%, -50%);
-    background: radial-gradient(closest-side, rgb(0 179 130 / 0.22), transparent);
+    background: radial-gradient(closest-side, rgb(204 255 0 / 0.22), transparent);
     animation: nm-breathe 6s ease-in-out infinite;
     pointer-events: none;
   }
@@ -1334,8 +1334,8 @@
     transition: border-color 0.15s ease, background-color 0.15s ease;
   }
   .nm-wrow:hover:not(:disabled):not([aria-disabled="true"]) {
-    border-color: rgb(0 179 130 / 0.45);
-    background: rgb(0 179 130 / 0.05);
+    border-color: rgb(204 255 0 / 0.45);
+    background: rgb(204 255 0 / 0.05);
   }
   .nm-wrow:disabled,
   .nm-wrow[aria-disabled="true"] {
@@ -1571,7 +1571,7 @@ html.motion .in .rowrise > *:nth-child(n + 7) {
   .band {
     height: 1px;
     border: 0;
-    background: linear-gradient(90deg, transparent, rgb(111 227 191 / 0.35) 20%, rgb(255 255 255 / 0.5) 50%, rgb(111 227 191 / 0.35) 80%, transparent);
+    background: linear-gradient(90deg, transparent, rgb(225 255 102 / 0.35) 20%, rgb(255 255 255 / 0.5) 50%, rgb(225 255 102 / 0.35) 80%, transparent);
     background-size: auto;
   }
   .band::before,
@@ -1645,7 +1645,7 @@ html.motion .in .rowrise > *:nth-child(n + 7) {
     border-radius: 999px;
   }
   .btn.primary {
-    color: #04140e;
+    color: #0b0f00;
     border-color: transparent;
   }
   .btn.white {
@@ -1713,7 +1713,7 @@ html.motion .in .rowrise > *:nth-child(n + 7) {
     width: 1300px;
     height: 520px;
     transform: translateX(-50%);
-    background: radial-gradient(closest-side, rgb(0 179 130 / 0.28), rgb(0 179 130 / 0.06) 60%, transparent);
+    background: radial-gradient(closest-side, rgb(204 255 0 / 0.28), rgb(204 255 0 / 0.06) 60%, transparent);
     pointer-events: none;
   }
   .surface {
@@ -1729,7 +1729,7 @@ html.motion .in .rowrise > *:nth-child(n + 7) {
   .stats {
     position: relative;
     background: linear-gradient(180deg, #0e1216, #0b0d11);
-    border-top: 1px solid rgb(111 227 191 / 0.18);
+    border-top: 1px solid rgb(225 255 102 / 0.18);
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 22px 100%, 0 calc(100% - 22px));
   }
   .stat {
@@ -1761,8 +1761,8 @@ html.motion .in .rowrise > *:nth-child(n + 7) {
     inset: 0 0 auto 0;
     height: 420px;
     background:
-      repeating-linear-gradient(90deg, transparent 0 22px, rgb(111 227 191 / 0.05) 22px 23px, transparent 23px 61px),
-      linear-gradient(180deg, rgb(0 179 130 / 0.12), transparent);
+      repeating-linear-gradient(90deg, transparent 0 22px, rgb(225 255 102 / 0.05) 22px 23px, transparent 23px 61px),
+      linear-gradient(180deg, rgb(204 255 0 / 0.12), transparent);
     -webkit-mask-image: linear-gradient(180deg, #000, transparent);
     mask-image: linear-gradient(180deg, #000, transparent);
     animation: nm-streak 18s linear infinite;
@@ -1770,9 +1770,9 @@ html.motion .in .rowrise > *:nth-child(n + 7) {
   }
   .glowcard {
     border-radius: 12px;
-    border: 1px solid rgb(111 227 191 / 0.3);
-    background: linear-gradient(180deg, rgb(0 179 130 / 0.28), rgb(16 20 24 / 0.95) 46%);
-    box-shadow: 0 20px 60px -20px rgb(0 179 130 / 0.5);
+    border: 1px solid rgb(225 255 102 / 0.3);
+    background: linear-gradient(180deg, rgb(204 255 0 / 0.28), rgb(16 20 24 / 0.95) 46%);
+    box-shadow: 0 20px 60px -20px rgb(204 255 0 / 0.5);
   }
   .tablecard .thead {
     border-radius: 9px;
@@ -1780,7 +1780,7 @@ html.motion .in .rowrise > *:nth-child(n + 7) {
   }
   .footer-glow {
     height: 70px;
-    background: linear-gradient(180deg, transparent, rgb(0 179 130 / 0.35));
+    background: linear-gradient(180deg, transparent, rgb(204 255 0 / 0.35));
     animation: nm-breathe2 6s ease-in-out infinite;
   }
 
@@ -1934,7 +1934,7 @@ html.motion .in .rowrise > *:nth-child(n + 7) {
     transition: color 0.25s ease;
   }
   .sideseg button[aria-pressed="true"] {
-    color: #04140e;
+    color: #0b0f00;
   }
   .sideseg .fill {
     position: absolute;
@@ -1961,7 +1961,7 @@ html.motion .in .rowrise > *:nth-child(n + 7) {
     height: 44px;
     border-radius: 999px;
     background: var(--amber);
-    color: #04140e;
+    color: #0b0f00;
     font-weight: 600;
     font-size: 14px;
     letter-spacing: 0.02em;
@@ -2045,7 +2045,7 @@ html.motion .in .rowrise > *:nth-child(n + 7) {
 }
 @keyframes nm-flash {
   0% {
-    background-color: rgb(0 179 130 / 0.25);
+    background-color: rgb(204 255 0 / 0.25);
   }
   100% {
     background-color: transparent;

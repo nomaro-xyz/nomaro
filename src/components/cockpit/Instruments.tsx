@@ -71,8 +71,8 @@ export function PnlCurve({ sketch, price, rangeBps, testid = "pnl-curve" }: { sk
       <line x1={curX} x2={curX} y1={PADT} y2={H - PADB} stroke="#1e95e6" strokeWidth="1" />
       <line x1={10} x2={W - PADR} y1={curY} y2={curY} stroke="#1e95e6" strokeWidth="1" strokeDasharray="1 3" />
       <circle cx={curX} cy={curY} r="4.5" fill={neg ? "#f23645" : "#16c784"} stroke="#0b0d11" strokeWidth="2" />
-      <rect x={W - PADR + 4} y={curY - 10} width={PADR - 6} height={20} rx="3" fill={neg ? "#f23645" : "#00b382"} />
-      <text x={W - PADR + 8} y={curY + 4} fontSize="11.5" fontWeight="600" fill={neg ? "#fff" : "#04140e"} className="curve-tag">
+      <rect x={W - PADR + 4} y={curY - 10} width={PADR - 6} height={20} rx="3" fill={neg ? "#f23645" : "#16c784"} />
+      <text x={W - PADR + 8} y={curY + 4} fontSize="11.5" fontWeight="600" fill={neg ? "#fff" : "#0b0f00"} className="curve-tag">
         {usd(cur.pnl)}
       </text>
     </svg>
@@ -95,7 +95,7 @@ export function Gauge({ equityPpm, liquidated, size = 240, testid = "gauge" }: {
       <path d={arc(-90, 90)} stroke="rgb(255 255 255 / 0.08)" strokeWidth="12" fill="none" />
       <path d={arc(-90, -60)} stroke="#f23645" strokeWidth="12" fill="none" opacity="0.85" />
       <path d={arc(-60, 0)} stroke="#1e95e6" strokeWidth="12" fill="none" opacity="0.45" />
-      <path d={arc(0, 90)} stroke="#00b382" strokeWidth="12" fill="none" opacity="0.7" />
+      <path d={arc(0, 90)} stroke="#16c784" strokeWidth="12" fill="none" opacity="0.7" />
       {Array.from({ length: 16 }, (_, i) => -90 + i * 12).map((a) => {
         const r1 = 64;
         const r2 = a % 36 === 0 ? 56 : 60;
@@ -109,7 +109,7 @@ export function Gauge({ equityPpm, liquidated, size = 240, testid = "gauge" }: {
       <g className="needle" style={{ transform: `rotate(${angle}deg)` }}>
         <line x1="100" y1="100" x2="100" y2="34" stroke={liquidated ? "#f23645" : "#eef1f0"} strokeWidth="2.5" strokeLinecap="round" />
       </g>
-      <circle cx="100" cy="100" r="6" fill="#16171b" stroke={liquidated ? "#f23645" : "#00b382"} strokeWidth="2" />
+      <circle cx="100" cy="100" r="6" fill="#16171b" stroke={liquidated ? "#f23645" : "#16c784"} strokeWidth="2" />
     </svg>
   );
 }
