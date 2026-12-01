@@ -6,13 +6,13 @@ import { BRAND, LAUNCHPAD, TOKEN, buyUrl, chartUrl } from "@/config/brand";
 /** sha256 prefix of public/brand/token.webp (the owner's NOMARO.jpg at 512). */
 const TOKEN_LOGO_V = "dedaf1dc";
 
-export const metadata = pageMeta({ path: "/token", title: `${BRAND.symbol} token | Nomaro`, description: `${BRAND.symbol} is the community token of ${BRAND.name} on ${BRAND.chainName}. Trading on Nomaro never needs it.` });
+export const metadata = pageMeta({ path: "/token", title: `${BRAND.symbol} token | Nomaro`, description: `${BRAND.symbol} is the ${BRAND.name} token on ${BRAND.chainName}. Trading on Nomaro never needs it.` });
 
 export default function Token() {
   const chart = chartUrl(BRAND.ca);
   return (
     <>
-      <PageHead label="Token" title={`${BRAND.symbol} on ${BRAND.chainName}`} lead={`${BRAND.symbol} is a community token. Trading, the contract check and sealing work without it, and nothing on this site promises a value or a return.`} />
+      <PageHead label="Token" title={`${BRAND.symbol} on ${BRAND.chainName}`} lead={`${BRAND.symbol} is the project's token. Trading, the contract check and sealing work without it, and nothing on this site promises a value or a return.`} />
       <div className="frame pad" style={{ paddingBottom: 90, display: "grid", gap: 20, maxWidth: 880 }}>
         <div className="card" style={{ padding: 20, display: "grid", gap: 12 }} data-testid="token-card">
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>

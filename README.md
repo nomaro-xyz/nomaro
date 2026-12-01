@@ -110,7 +110,7 @@ The site offers to add it when you connect.
 
 ## Token
 
-$NOMARO is the community token of Nomaro on Robinhood Chain. Contract address: announced on https://nomaro.xyz at launch. It has no promised value, and trading never needs it. Token features are ideas, not built.
+$NOMARO is the Nomaro token on Robinhood Chain. Contract address: announced on https://nomaro.xyz at launch. It has no promised value, and trading never needs it. Token features are ideas, not built.
 
 ## Deploy your own
 

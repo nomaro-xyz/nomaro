@@ -57,7 +57,7 @@ export function SiteFooter() {
           </div>
         </div>
         <p className="tiny" style={{ marginTop: 32 }}>
-          Nomaro is an interface. Orders execute on Lighter on Robinhood Chain, which holds the funds and applies its own mark price, fees, funding and liquidation rules. Perpetual futures are leveraged and can lose your whole margin; previews at a what-if price are not future results. Not financial advice. {BRAND.symbol} is a community token; it is not needed to trade.
+          Nomaro is an interface. Orders execute on Lighter on Robinhood Chain, which holds the funds and applies its own mark price, fees, funding and liquidation rules. Perpetual futures are leveraged and can lose your whole margin; previews at a what-if price are not future results. Not financial advice. {BRAND.symbol} is the project's token; it is not needed to trade.
         </p>
       </div>
       <div className="footer-glow" aria-hidden="true" />
