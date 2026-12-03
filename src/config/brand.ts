@@ -3,7 +3,7 @@
 // explorer link derive from it. Anything that is not a 0x + 40 hex address is treated as "not launched yet".
 
 /** Contract address of $NOMARO on Robinhood Chain. "TBA" until the token exists. */
-const CA: string = "TBA";
+const CA: string = "0xe8b31ed1d2248d2c08c7aa88d72e63f3c26f06c7";
 
 /**
  * True once the domain points at this deployment. While false, the production *.vercel.app host is served as is (kept out
